@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "author": "me",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-pi-pico",
+      "id": "pico",
+      "top": 0.7,
+      "left": -1.95,
+      "rotate": 90,
+      "attrs": { "builder": "pico-sdk" }
+    },
+    { "type": "wokwi-gas-sensor", "id": "gas1", "top": 69.9, "left": -117.8, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -89.6,
+      "left": -109.6,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "pico:GP0", "$serialMonitor:RX", "", [] ],
+    [ "pico:GP1", "$serialMonitor:TX", "", [] ],
+    [ "pico:3V3", "gas1:VCC", "red", [ "v-18", "h-163.2" ] ],
+    [ "gas1:GND", "pico:GND.7", "black", [ "v-0.8", "h134.4" ] ],
+    [ "pico:GP22", "gas1:DOUT", "blue", [ "v-1.2", "v-35.7" ] ],
+    [ "pico:GP26", "gas1:AOUT", "blue", [ "v-46.8" ] ],
+    [ "lcd1:VCC", "pico:3V3", "red", [ "h-19.2", "v192.1", "h211.2" ] ],
+    [ "lcd1:GND", "pico:GND.7", "black", [ "h-28.8", "v211.2", "h192" ] ],
+    [ "pico:GP14", "lcd1:SDA", "gold", [ "v-9.6", "h-67.2", "v-9.6" ] ],
+    [ "pico:GP15", "lcd1:SCL", "gold", [ "v-19.2", "h-48" ] ]
+  ],
+  "dependencies": {}
+}

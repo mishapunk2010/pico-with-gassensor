@@ -9,6 +9,7 @@ pico_sdk_init()
 
 add_executable(gassensor
     src/main.c
+    src/lcd1602_i2c/lcd1602_i2c.c
 )
 
 target_include_directories(gassensor PRIVATE 
@@ -19,6 +20,7 @@ target_link_libraries(gassensor
     pico_stdlib
     hardware_i2c
     hardware_gpio
+    hardware_adc
 )
 
 pico_add_extra_outputs(gassensor)
